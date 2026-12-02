@@ -1,4 +1,5 @@
-import { IsArray, IsDateString, IsIn, IsNotEmpty, IsObject, IsOptional, IsString } from 'class-validator';
+import { IsArray, IsDateString, IsIn, IsNotEmpty, IsObject, IsOptional, IsString, ValidateNested } from 'class-validator';
+import { Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class AudienceDto {
@@ -21,6 +22,8 @@ export class CreateAnnouncementDto {
   contentHtml!: string;
 
   @ApiProperty({ type: AudienceDto })
+  @ValidateNested()
+  @Type(() => AudienceDto)
   audience!: AudienceDto;
 
   @ApiProperty({ enum: ['NOW', 'SCHEDULED'], default: 'NOW' })
