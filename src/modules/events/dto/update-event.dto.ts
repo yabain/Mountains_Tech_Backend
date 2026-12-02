@@ -62,6 +62,11 @@ export class UpdateEventDto {
   @Min(1)
   capacity?: number;
 
+  @ApiPropertyOptional({ example: 'Mountains Tech' })
+  @IsOptional()
+  @IsString()
+  partner?: string;
+
   @ApiPropertyOptional({ enum: ['DRAFT', 'PUBLISHED', 'ARCHIVED'] })
   @IsOptional()
   @IsIn(['DRAFT', 'PUBLISHED', 'ARCHIVED'])

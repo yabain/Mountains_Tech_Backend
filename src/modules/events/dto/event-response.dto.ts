@@ -1,4 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { PanelistDto } from './panelist.dto';
 
 export class EventResponseDto {
   @ApiProperty({ example: '64f1a2b3c4d5e6f7a8b9c0d1' })
@@ -39,6 +40,18 @@ export class EventResponseDto {
 
   @ApiPropertyOptional({ example: '2026-08-01T10:00:00.000Z' })
   publishedAt?: Date;
+
+  @ApiPropertyOptional({
+    type: [PanelistDto],
+    description: 'Liste des intervenants / panélistes de l\'événement',
+  })
+  panelists?: PanelistDto[];
+
+  @ApiPropertyOptional({
+    example: 'Mountains Tech',
+    description: 'Nom du partenaire organisateur (string libre ou ObjectId résolu)',
+  })
+  partner?: string;
 
   @ApiProperty({ example: '2026-08-01T10:00:00.000Z' })
   createdAt!: Date;

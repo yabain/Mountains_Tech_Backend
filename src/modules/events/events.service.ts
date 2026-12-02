@@ -195,6 +195,7 @@ export class EventsService {
       coverUrl: dto.coverUrl,
       category: dto.category,
       location: dto.location,
+      partner: dto.partner,
       startAt: new Date(dto.startAt),
       endAt: dto.endAt ? new Date(dto.endAt) : undefined,
       registrationRequired: dto.registrationRequired ?? false,
@@ -227,6 +228,7 @@ export class EventsService {
     if (dto.coverUrl !== undefined) updateData['coverUrl'] = dto.coverUrl;
     if (dto.category !== undefined) updateData['category'] = dto.category;
     if (dto.location !== undefined) updateData['location'] = dto.location;
+    if (dto.partner !== undefined) updateData['partner'] = dto.partner;
     if (dto.startAt !== undefined) updateData['startAt'] = new Date(dto.startAt);
     if (dto.endAt !== undefined) updateData['endAt'] = new Date(dto.endAt);
     if (dto.registrationRequired !== undefined) updateData['registrationRequired'] = dto.registrationRequired;

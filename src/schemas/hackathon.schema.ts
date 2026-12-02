@@ -17,6 +17,30 @@ export class Hackathon {
   @Prop({ type: String })
   coverUrl?: string;
 
+  // excerpt : résumé court pour les listes
+  @Prop({ type: String })
+  excerpt?: string;
+
+  // location : lieu du hackathon
+  @Prop({ type: String })
+  location?: string;
+
+  // category : catégorie du hackathon
+  @Prop({ type: String })
+  category?: string;
+
+  // registrationRequired : inscription obligatoire
+  @Prop({ type: Boolean, default: false })
+  registrationRequired!: boolean;
+
+  // maxTeams : nombre max d'équipes (différent de maxTeamSize = taille d'une équipe)
+  @Prop({ type: Number })
+  maxTeams?: number;
+
+  // date : string formatée pour affichage frontend (ex: "1-3 oct. 2026")
+  @Prop({ type: String })
+  date?: string;
+
   @Prop({ type: Date })
   startDate?: Date;
 

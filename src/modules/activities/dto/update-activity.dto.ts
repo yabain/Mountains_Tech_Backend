@@ -22,15 +22,45 @@ export class UpdateActivityDto {
   @IsString()
   excerpt?: string;
 
+  @ApiPropertyOptional({ example: 'Description longue mise à jour' })
+  @IsOptional()
+  @IsString()
+  description?: string;
+
   @ApiPropertyOptional({ example: 'https://cdn.example/new-cover.webp' })
   @IsOptional()
   @IsUrl()
   coverUrl?: string;
 
+  @ApiPropertyOptional({ example: 'https://cdn.example/image.webp' })
+  @IsOptional()
+  @IsUrl()
+  imageUrl?: string;
+
   @ApiPropertyOptional({ example: 'CONFERENCE' })
   @IsOptional()
   @IsString()
   category?: string;
+
+  @ApiPropertyOptional({ example: 'Douala, Cameroun' })
+  @IsOptional()
+  @IsString()
+  location?: string;
+
+  @ApiPropertyOptional({ example: '20 nov. 2026' })
+  @IsOptional()
+  @IsString()
+  date?: string;
+
+  @ApiPropertyOptional({ example: 'Mountains Tech' })
+  @IsOptional()
+  @IsString()
+  publisherName?: string;
+
+  @ApiPropertyOptional({ example: 'https://cdn.example/mt-logo.webp' })
+  @IsOptional()
+  @IsUrl()
+  publisherImage?: string;
 
   @ApiPropertyOptional({ enum: ['DRAFT', 'PUBLISHED', 'ARCHIVED'] })
   @IsOptional()

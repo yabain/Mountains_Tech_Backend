@@ -1,5 +1,6 @@
 import {
   IsArray,
+  IsBoolean,
   IsDateString,
   IsIn,
   IsInt,
@@ -28,8 +29,39 @@ export class UpdateHackathonDto {
 
   @ApiPropertyOptional()
   @IsOptional()
+  @IsString()
+  excerpt?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
   @IsUrl()
   coverUrl?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  location?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  category?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsBoolean()
+  registrationRequired?: boolean;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  maxTeams?: number;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  date?: string;
 
   @ApiPropertyOptional()
   @IsOptional()

@@ -125,7 +125,11 @@ export class ProjectsService {
       title: dto.title,
       slug,
       excerpt: dto.excerpt,
+      description: dto.description,
       coverUrl: dto.coverUrl,
+      category: dto.category,
+      ownerName: dto.ownerName,
+      tag: dto.tag,
       startDate: dto.startDate ? new Date(dto.startDate) : undefined,
       endDate: dto.endDate ? new Date(dto.endDate) : undefined,
       partners,
@@ -155,7 +159,11 @@ export class ProjectsService {
 
     if (dto.title !== undefined) updateData['title'] = dto.title;
     if (dto.excerpt !== undefined) updateData['excerpt'] = dto.excerpt;
+    if (dto.description !== undefined) updateData['description'] = dto.description;
     if (dto.coverUrl !== undefined) updateData['coverUrl'] = dto.coverUrl;
+    if (dto.category !== undefined) updateData['category'] = dto.category;
+    if (dto.ownerName !== undefined) updateData['ownerName'] = dto.ownerName;
+    if (dto.tag !== undefined) updateData['tag'] = dto.tag;
     if (dto.startDate !== undefined) updateData['startDate'] = new Date(dto.startDate);
     if (dto.endDate !== undefined) updateData['endDate'] = new Date(dto.endDate);
     if (dto.tags !== undefined) updateData['tags'] = dto.tags;

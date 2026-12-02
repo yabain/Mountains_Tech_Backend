@@ -60,6 +60,21 @@ export class CreateMemberDto {
   @IsUrl()
   logoUrl?: string;
 
+  @ApiPropertyOptional({ example: 'https://cdn.example/avatar.png' })
+  @IsOptional()
+  @IsUrl()
+  avatarUrl?: string;
+
+  @ApiPropertyOptional({ example: 'Bafoussam' })
+  @IsOptional()
+  @IsString()
+  city?: string;
+
+  @ApiPropertyOptional({ example: 'CEO' })
+  @IsOptional()
+  @IsString()
+  role?: string;
+
   @ApiPropertyOptional({ example: ['Fintech', 'EdTech'], type: [String] })
   @IsOptional()
   @IsArray()

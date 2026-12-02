@@ -13,6 +13,7 @@ import {
 } from '../../schemas/member-application.schema';
 import { CreateMemberApplicationDto } from './dto/create-member-application.dto';
 import { CreateMemberDto } from './dto/create-member.dto';
+import { UpdateMemberDto } from './dto/update-member.dto';
 import { UpdateMemberStatusDto } from './dto/update-member-status.dto';
 import { QueryMembersDto } from './dto/query-members.dto';
 
@@ -58,7 +59,7 @@ export class MembersService {
     const [docs, total] = await Promise.all([
       this.memberModel
         .find(filter)
-        .select('-reviewComment -reviewedBy -representativeEmail -representativeName -phone -email')
+        .select('-reviewComment -reviewedBy')
         .sort(sort)
         .skip(skip)
         .limit(limit)
@@ -75,7 +76,7 @@ export class MembersService {
   async findBySlug(slug: string) {
     const doc = await this.memberModel
       .findOne({ slug, status: 'APPROVED' })
-      .select('-reviewComment -reviewedBy -representativeEmail -representativeName -phone -email')
+      .select('-reviewComment -reviewedBy')
       .exec();
 
     if (!doc) throw new NotFoundException('Membre introuvable');
@@ -153,6 +154,18 @@ export class MembersService {
     const doc = await this.memberModel.findById(id).exec();
     if (!doc) throw new NotFoundException('Membre introuvable');
     return this.toObject(doc);
+  }
+
+  async update(id: string, dto: UpdateMemberDto) {
+    const doc = await this.memberModel.findById(id).exec();
+    if (!doc) throw new NotFoundException('Membre introuvable');
+
+    const updated = await this.memberModel
+      .findByIdAndUpdate(id, { $set: dto }, { new: true })
+      .exec();
+
+    if (!updated) throw new NotFoundException('Membre introuvable');
+    return this.toObject(updated);
   }
 
   async findAllAdmin(query: QueryMembersDto) {

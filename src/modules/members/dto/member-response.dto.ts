@@ -7,6 +7,9 @@ export class MemberResponseDto {
   @ApiProperty({ example: 'Yaba-In SARL' })
   companyName!: string;
 
+  @ApiPropertyOptional({ example: 'Yaba-In SARL', description: 'Alias de companyName pour compatibilité frontend' })
+  name?: string;
+
   @ApiProperty({ example: 'yaba-in-sarl' })
   slug!: string;
 
@@ -16,11 +19,32 @@ export class MemberResponseDto {
   @ApiPropertyOptional({ example: 'https://cdn.example/logo.png' })
   logoUrl?: string;
 
+  @ApiPropertyOptional({ example: 'https://cdn.example/avatar.png' })
+  avatarUrl?: string;
+
   @ApiPropertyOptional({ example: 'https://yaba-in.com' })
   website?: string;
 
   @ApiProperty({ example: ['Fintech', 'EdTech'], type: [String] })
   sectors!: string[];
+
+  @ApiPropertyOptional({ example: 'Bafoussam' })
+  city?: string;
+
+  @ApiPropertyOptional({ example: 'CEO' })
+  role?: string;
+
+  @ApiPropertyOptional({ example: 'Nom Prénom' })
+  representativeName?: string;
+
+  @ApiPropertyOptional({ example: 'prenom@example.cm' })
+  representativeEmail?: string;
+
+  @ApiPropertyOptional({ example: '+237600000000' })
+  phone?: string;
+
+  @ApiPropertyOptional({ example: 'contact@example.cm' })
+  email?: string;
 
   @ApiProperty({ enum: ['PENDING', 'APPROVED', 'REJECTED', 'SUSPENDED'], example: 'APPROVED' })
   status!: string;

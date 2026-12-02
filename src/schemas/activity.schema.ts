@@ -14,21 +14,43 @@ export class Activity {
   @Prop({ type: String })
   excerpt?: string;
 
+  // Description longue (texte brut) — complément de l'excerpt pour le détail
+  @Prop({ type: String })
+  description?: string;
+
   @Prop({ type: String })
   coverUrl?: string;
+
+  // imageUrl : alias/fallback de coverUrl pour compatibilité frontend
+  @Prop({ type: String })
+  imageUrl?: string;
 
   @Prop({ type: String })
   category?: string;
 
+  // date : date lisible ou ISO string affichée en frontend (ex: "15 oct. 2026")
+  @Prop({ type: String })
+  date?: string;
+
+  // location : lieu de l'activité
+  @Prop({ type: String })
+  location?: string;
+
+  // publisherName / publisherImage : nom et photo de l'entité publiant l'activité
+  @Prop({ type: String })
+  publisherName?: string;
+
+  @Prop({ type: String })
+  publisherImage?: string;
+
   @Prop({ type: String, default: 'DRAFT' })
   status!: string; // DRAFT | PUBLISHED | ARCHIVED
 
-  // Optional publication dates
   @Prop({ type: Date })
   publishedAt?: Date;
 
   @Prop({ type: String })
-  createdBy?: string; // userId
+  createdBy?: string;
 }
 
 export const ActivitySchema = SchemaFactory.createForClass(Activity);

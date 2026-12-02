@@ -13,8 +13,20 @@ export class ProjectResponseDto {
   @ApiPropertyOptional({ example: 'Résumé court du projet' })
   excerpt?: string;
 
+  @ApiPropertyOptional({ example: 'Description longue du projet' })
+  description?: string;
+
   @ApiPropertyOptional({ example: 'https://cdn.example/project.webp' })
   coverUrl?: string;
+
+  @ApiPropertyOptional({ example: 'Innovation' })
+  category?: string;
+
+  @ApiPropertyOptional({ example: 'Mountains Tech' })
+  ownerName?: string;
+
+  @ApiPropertyOptional({ example: 'Numérique' })
+  tag?: string;
 
   @ApiPropertyOptional({ example: '2026-08-01T00:00:00.000Z' })
   startDate?: Date;

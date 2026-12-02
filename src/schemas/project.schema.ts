@@ -14,8 +14,25 @@ export class Project {
   @Prop({ type: String })
   excerpt?: string;
 
+  // description : texte long (le frontend utilise "description" plutôt qu'"excerpt")
+  @Prop({ type: String })
+  description?: string;
+
   @Prop({ type: String })
   coverUrl?: string;
+
+  // category : catégorie du projet
+  @Prop({ type: String })
+  category?: string;
+
+  // ownerName / owner : porteur du projet
+  @Prop({ type: String })
+  ownerName?: string;
+
+  // tag : string unique (compatibilité frontend qui envoie un seul tag string)
+  // Le tableau tags[] reste pour le filtre multi-tags
+  @Prop({ type: String })
+  tag?: string;
 
   @Prop({ type: Date })
   startDate?: Date;

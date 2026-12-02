@@ -111,8 +111,14 @@ export class ActivitiesService {
       title: dto.title,
       slug,
       excerpt: dto.excerpt,
+      description: dto.description,
       coverUrl: dto.coverUrl,
+      imageUrl: dto.imageUrl,
       category: dto.category,
+      location: dto.location,
+      date: dto.date,
+      publisherName: dto.publisherName,
+      publisherImage: dto.publisherImage,
       status: dto.status ?? 'DRAFT',
       publishedAt,
       createdBy: userId,
@@ -139,8 +145,14 @@ export class ActivitiesService {
 
     if (dto.title !== undefined) updateData['title'] = dto.title;
     if (dto.excerpt !== undefined) updateData['excerpt'] = dto.excerpt;
+    if (dto.description !== undefined) updateData['description'] = dto.description;
     if (dto.coverUrl !== undefined) updateData['coverUrl'] = dto.coverUrl;
+    if (dto.imageUrl !== undefined) updateData['imageUrl'] = dto.imageUrl;
     if (dto.category !== undefined) updateData['category'] = dto.category;
+    if (dto.location !== undefined) updateData['location'] = dto.location;
+    if (dto.date !== undefined) updateData['date'] = dto.date;
+    if (dto.publisherName !== undefined) updateData['publisherName'] = dto.publisherName;
+    if (dto.publisherImage !== undefined) updateData['publisherImage'] = dto.publisherImage;
 
     if (dto.slug && dto.slug !== doc.slug) {
       updateData['slug'] = await this.resolveUniqueSlug(dto.slug, id);

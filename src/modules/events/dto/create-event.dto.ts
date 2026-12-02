@@ -62,6 +62,11 @@ export class CreateEventDto {
   @Min(1)
   capacity?: number;
 
+  @ApiPropertyOptional({ example: 'Mountains Tech', description: 'Partenaire organisateur' })
+  @IsOptional()
+  @IsString()
+  partner?: string;
+
   @ApiPropertyOptional({ enum: ['DRAFT', 'PUBLISHED', 'ARCHIVED'], default: 'DRAFT' })
   @IsOptional()
   @IsIn(['DRAFT', 'PUBLISHED', 'ARCHIVED'])

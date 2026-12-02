@@ -56,6 +56,7 @@ async function bootstrap() {
     .addTag('Public - Membres', 'Entreprises membres publiées et soumission de candidatures')
     .addTag('Public - Newsletter', 'Inscription à la newsletter')
     .addTag('Public - Paramètres', 'Paramètres publics du site')
+    .addTag('Public - Partenaires', 'Liste des partenaires actifs')
     .addTag('Public - Projets', 'Projets publiés avec leurs partenaires')
     .addTag('Admin - Activités', 'Gestion CRUD des activités')
     .addTag('Admin - Annonces', 'Campagnes d\'annonces et envoi massif')

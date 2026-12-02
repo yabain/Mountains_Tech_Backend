@@ -66,6 +66,10 @@ export class EventEntity {
 
   @Prop({ type: [PanelistSubSchema], default: [] })
   panelists!: Panelist[];
+
+  // partner : nom ou référence du partenaire organisateur (string libre)
+  @Prop({ type: String })
+  partner?: string;
 }
 
 export const EventSchema = SchemaFactory.createForClass(EventEntity);

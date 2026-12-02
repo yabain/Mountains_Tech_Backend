@@ -13,8 +13,26 @@ export class HackathonResponseDto {
   @ApiPropertyOptional({ example: 'Hackathon annuel de Mountains Tech' })
   description?: string;
 
+  @ApiPropertyOptional({ example: 'Résumé court pour les listes' })
+  excerpt?: string;
+
   @ApiPropertyOptional({ example: 'https://cdn.example/cover.webp' })
   coverUrl?: string;
+
+  @ApiPropertyOptional({ example: 'Bafoussam, Cameroun' })
+  location?: string;
+
+  @ApiPropertyOptional({ example: 'IA & Innovation' })
+  category?: string;
+
+  @ApiPropertyOptional({ example: true })
+  registrationRequired?: boolean;
+
+  @ApiPropertyOptional({ example: 20 })
+  maxTeams?: number;
+
+  @ApiPropertyOptional({ example: '1-3 oct. 2026' })
+  date?: string;
 
   @ApiPropertyOptional({ example: '2026-10-01T00:00:00.000Z' })
   startDate?: Date;

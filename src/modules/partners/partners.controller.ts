@@ -8,6 +8,20 @@ import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../../common/decorators/roles.decorator';
 import { Audit } from '../../common/decorators/audit.decorator';
 
+@ApiTags('Public - Partenaires')
+@Controller('public/partners')
+export class PartnersPublicController {
+  constructor(private readonly partnersService: PartnersService) {}
+
+  @Get()
+  @ApiOperation({ summary: 'Liste des partenaires actifs' })
+  @ApiResponse({ status: 200, description: 'Liste des partenaires récupérée' })
+  async findAll() {
+    const data = await this.partnersService.findAll(true);
+    return { success: true, data, message: 'Liste des partenaires récupérée' };
+  }
+}
+
 @ApiTags('Admin - Partenaires')
 @ApiBearerAuth('access-token')
 @UseGuards(JwtAuthGuard, RolesGuard)

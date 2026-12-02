@@ -5,6 +5,18 @@ export type MemberDocument = Member & Document;
 
 @Schema({ timestamps: true })
 export class Member {
+  // avatarUrl : photo du représentant ou logo alternatif (frontend utilise avatarUrl)
+  @Prop({ type: String })
+  avatarUrl?: string;
+
+  // city : ville extraite ou saisie séparément de address
+  @Prop({ type: String })
+  city?: string;
+
+  // role : rôle / fonction du représentant dans l'entreprise
+  @Prop({ type: String })
+  role?: string;
+
   @Prop({ required: true })
   companyName!: string;
 

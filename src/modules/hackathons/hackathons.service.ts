@@ -181,7 +181,13 @@ export class HackathonsService {
       title: dto.title,
       slug,
       description: dto.description,
+      excerpt: dto.excerpt,
       coverUrl: dto.coverUrl,
+      location: dto.location,
+      category: dto.category,
+      registrationRequired: dto.registrationRequired ?? false,
+      maxTeams: dto.maxTeams,
+      date: dto.date,
       startDate: dto.startDate ? new Date(dto.startDate) : undefined,
       endDate: dto.endDate ? new Date(dto.endDate) : undefined,
       registrationDeadline: dto.registrationDeadline ? new Date(dto.registrationDeadline) : undefined,
@@ -214,7 +220,13 @@ export class HackathonsService {
 
     if (dto.title !== undefined) updateData['title'] = dto.title;
     if (dto.description !== undefined) updateData['description'] = dto.description;
+    if (dto.excerpt !== undefined) updateData['excerpt'] = dto.excerpt;
     if (dto.coverUrl !== undefined) updateData['coverUrl'] = dto.coverUrl;
+    if (dto.location !== undefined) updateData['location'] = dto.location;
+    if (dto.category !== undefined) updateData['category'] = dto.category;
+    if (dto.registrationRequired !== undefined) updateData['registrationRequired'] = dto.registrationRequired;
+    if (dto.maxTeams !== undefined) updateData['maxTeams'] = dto.maxTeams;
+    if (dto.date !== undefined) updateData['date'] = dto.date;
     if (dto.startDate !== undefined) updateData['startDate'] = new Date(dto.startDate);
     if (dto.endDate !== undefined) updateData['endDate'] = new Date(dto.endDate);
     if (dto.registrationDeadline !== undefined) updateData['registrationDeadline'] = new Date(dto.registrationDeadline);

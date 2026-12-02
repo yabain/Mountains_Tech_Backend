@@ -25,10 +25,30 @@ export class CreateProjectDto {
   @IsString()
   excerpt?: string;
 
+  @ApiPropertyOptional({ example: 'Description longue du projet' })
+  @IsOptional()
+  @IsString()
+  description?: string;
+
   @ApiPropertyOptional({ example: 'https://cdn.example/project.webp' })
   @IsOptional()
   @IsUrl()
   coverUrl?: string;
+
+  @ApiPropertyOptional({ example: 'Innovation' })
+  @IsOptional()
+  @IsString()
+  category?: string;
+
+  @ApiPropertyOptional({ example: 'Mountains Tech' })
+  @IsOptional()
+  @IsString()
+  ownerName?: string;
+
+  @ApiPropertyOptional({ example: 'Numérique', description: 'Tag unique (string) pour compatibilité frontend' })
+  @IsOptional()
+  @IsString()
+  tag?: string;
 
   @ApiPropertyOptional({ example: '2026-08-01' })
   @IsOptional()

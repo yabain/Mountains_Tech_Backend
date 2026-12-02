@@ -1,5 +1,6 @@
 import {
   IsArray,
+  IsBoolean,
   IsDateString,
   IsIn,
   IsInt,
@@ -27,10 +28,41 @@ export class CreateHackathonDto {
   @IsString()
   description?: string;
 
+  @ApiPropertyOptional({ example: 'Résumé court du hackathon pour les listes' })
+  @IsOptional()
+  @IsString()
+  excerpt?: string;
+
   @ApiPropertyOptional({ example: 'https://cdn.example/cover.webp' })
   @IsOptional()
   @IsUrl()
   coverUrl?: string;
+
+  @ApiPropertyOptional({ example: 'Bafoussam, Cameroun' })
+  @IsOptional()
+  @IsString()
+  location?: string;
+
+  @ApiPropertyOptional({ example: 'IA & Innovation' })
+  @IsOptional()
+  @IsString()
+  category?: string;
+
+  @ApiPropertyOptional({ example: true, default: false })
+  @IsOptional()
+  @IsBoolean()
+  registrationRequired?: boolean = false;
+
+  @ApiPropertyOptional({ example: 20, description: 'Nombre maximum d\'équipes' })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  maxTeams?: number;
+
+  @ApiPropertyOptional({ example: '1-3 oct. 2026', description: 'Date affichée (string libre)' })
+  @IsOptional()
+  @IsString()
+  date?: string;
 
   @ApiPropertyOptional({ example: '2026-10-01' })
   @IsOptional()

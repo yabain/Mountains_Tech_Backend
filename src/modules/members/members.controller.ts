@@ -20,6 +20,7 @@ import {
 import { MembersService } from './members.service';
 import { CreateMemberApplicationDto } from './dto/create-member-application.dto';
 import { CreateMemberDto } from './dto/create-member.dto';
+import { UpdateMemberDto } from './dto/update-member.dto';
 import { UpdateMemberStatusDto } from './dto/update-member-status.dto';
 import { QueryMembersDto } from './dto/query-members.dto';
 import { MemberResponseDto, MemberApplicationResponseDto } from './dto/member-response.dto';
@@ -182,6 +183,23 @@ export class MembersAdminController {
   async findOne(@Param('id') id: string) {
     const data = await this.membersService.findById(id);
     return { success: true, data, message: 'Membre récupéré' };
+  }
+
+  /**
+   * PATCH /api/v1/admin/members/:id
+   */
+  @Audit({ action: 'UPDATE', resource: 'members', category: 'MEMBERSHIP' })
+  @Patch(':id')
+  @ApiOperation({ summary: 'Modifier les informations d\'un membre' })
+  @ApiParam({ name: 'id', description: 'ObjectId MongoDB du membre' })
+  @ApiResponse({ status: 200, description: 'Membre mis à jour', type: MemberResponseDto })
+  @ApiResponse({ status: 404, description: 'Membre introuvable' })
+  async update(
+    @Param('id') id: string,
+    @Body() dto: UpdateMemberDto,
+  ) {
+    const data = await this.membersService.update(id, dto);
+    return { success: true, data, message: 'Membre mis à jour' };
   }
 
   /**

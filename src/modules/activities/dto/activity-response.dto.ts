@@ -13,11 +13,29 @@ export class ActivityResponseDto {
   @ApiPropertyOptional({ example: 'Un résumé court de l\'activité' })
   excerpt?: string;
 
+  @ApiPropertyOptional({ example: 'Description longue détaillée' })
+  description?: string;
+
   @ApiPropertyOptional({ example: 'https://cdn.example/cover.webp' })
   coverUrl?: string;
 
+  @ApiPropertyOptional({ example: 'https://cdn.example/image.webp' })
+  imageUrl?: string;
+
   @ApiPropertyOptional({ example: 'FORMATION' })
   category?: string;
+
+  @ApiPropertyOptional({ example: 'Bafoussam, Cameroun' })
+  location?: string;
+
+  @ApiPropertyOptional({ example: '15 oct. 2026' })
+  date?: string;
+
+  @ApiPropertyOptional({ example: 'Mountains Tech' })
+  publisherName?: string;
+
+  @ApiPropertyOptional({ example: 'https://cdn.example/mt-logo.webp' })
+  publisherImage?: string;
 
   @ApiProperty({ enum: ['DRAFT', 'PUBLISHED', 'ARCHIVED'], example: 'PUBLISHED' })
   status!: string;
