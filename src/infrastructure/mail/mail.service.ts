@@ -28,7 +28,7 @@ export class MailService {
 
   constructor(private readonly config: ConfigService) {
     this.from = config.get<string>('MAIL_FROM') ?? 'tientcheuigorcarel@gmail.com';
-    this.siteUrl = config.get<string>('PUBLIC_URL') ?? 'http://localhost:4200';
+    this.siteUrl = config.get<string>('PUBLIC_URI') ?? 'http://localhost:4200';
     this.adminUrl = config.get<string>('ADMIN_URL') ?? 'http://localhost:4200';
     this.templateDir = path.join(__dirname, 'templates');
 
