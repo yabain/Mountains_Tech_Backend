@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -43,7 +44,9 @@ class UpdateMediaAltDto {
 }
 
 interface MulterFile {
+  fieldname: string;
   originalname: string;
+  encoding: string;
   mimetype: string;
   size: number;
   buffer: Buffer;
@@ -104,10 +107,16 @@ export class MediaController {
       'Stocké dans uploads/ et accessible via /uploads/<uuid>.<ext>.',
   })
   async upload(
-    @UploadedFile() file: MulterFile,
+    @UploadedFile() file: MulterFile | undefined,
     @Body() dto: UpdateMediaAltDto,
     @CurrentUser() user: JwtPayload,
   ) {
+    if (!file || !Buffer.isBuffer(file.buffer)) {
+      throw new BadRequestException(
+        "Aucun fichier reçu ou fichier invalide. Assurez-vous d'envoyer un fichier dans le champ 'file' en multipart/form-data.",
+      );
+    }
+
     const data = await this.mediaService.create({
       buffer: file.buffer,
       originalName: file.originalname,
