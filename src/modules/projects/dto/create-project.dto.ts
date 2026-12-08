@@ -32,7 +32,7 @@ export class CreateProjectDto {
 
   @ApiPropertyOptional({ example: 'https://cdn.example/project.webp' })
   @IsOptional()
-  @IsUrl()
+  @IsUrl({ require_tld: false, protocols: ['http', 'https'], require_protocol: true })
   coverUrl?: string;
 
   @ApiPropertyOptional({ example: 'Innovation' })

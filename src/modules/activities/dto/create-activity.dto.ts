@@ -33,12 +33,12 @@ export class CreateActivityDto {
 
   @ApiPropertyOptional({ example: 'https://cdn.example/cover.webp' })
   @IsOptional()
-  @IsUrl()
+  @IsUrl({ require_tld: false, protocols: ['http', 'https'], require_protocol: true })
   coverUrl?: string;
 
   @ApiPropertyOptional({ example: 'https://cdn.example/image.webp', description: 'Alias/fallback de coverUrl' })
   @IsOptional()
-  @IsUrl()
+  @IsUrl({ require_tld: false, protocols: ['http', 'https'], require_protocol: true })
   imageUrl?: string;
 
   @ApiPropertyOptional({ example: 'FORMATION' })
@@ -63,7 +63,7 @@ export class CreateActivityDto {
 
   @ApiPropertyOptional({ example: 'https://cdn.example/mt-logo.webp' })
   @IsOptional()
-  @IsUrl()
+  @IsUrl({ require_tld: false, protocols: ['http', 'https'], require_protocol: true })
   publisherImage?: string;
 
   @ApiPropertyOptional({

@@ -29,7 +29,7 @@ export class CreateEventDto {
 
   @ApiPropertyOptional({ example: 'https://cdn.example/cover.webp' })
   @IsOptional()
-  @IsUrl()
+  @IsUrl({ require_tld: false, protocols: ['http', 'https'], require_protocol: true })
   coverUrl?: string;
 
   @ApiPropertyOptional({ example: 'WEBINAIRE' })

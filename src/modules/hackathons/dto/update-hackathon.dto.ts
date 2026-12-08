@@ -34,7 +34,7 @@ export class UpdateHackathonDto {
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUrl()
+  @IsUrl({ require_tld: false, protocols: ['http', 'https'], require_protocol: true })
   coverUrl?: string;
 
   @ApiPropertyOptional()

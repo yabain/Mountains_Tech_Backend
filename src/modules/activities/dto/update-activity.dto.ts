@@ -29,12 +29,12 @@ export class UpdateActivityDto {
 
   @ApiPropertyOptional({ example: 'https://cdn.example/new-cover.webp' })
   @IsOptional()
-  @IsUrl()
+  @IsUrl({ require_tld: false, protocols: ['http', 'https'], require_protocol: true })
   coverUrl?: string;
 
   @ApiPropertyOptional({ example: 'https://cdn.example/image.webp' })
   @IsOptional()
-  @IsUrl()
+  @IsUrl({ require_tld: false, protocols: ['http', 'https'], require_protocol: true })
   imageUrl?: string;
 
   @ApiPropertyOptional({ example: 'CONFERENCE' })
@@ -59,7 +59,7 @@ export class UpdateActivityDto {
 
   @ApiPropertyOptional({ example: 'https://cdn.example/mt-logo.webp' })
   @IsOptional()
-  @IsUrl()
+  @IsUrl({ require_tld: false, protocols: ['http', 'https'], require_protocol: true })
   publisherImage?: string;
 
   @ApiPropertyOptional({ enum: ['DRAFT', 'PUBLISHED', 'ARCHIVED'] })
