@@ -14,11 +14,19 @@ export interface AnnouncementJobData {
 }
 
 @Processor(ANNOUNCEMENT_QUEUE, {
-  // Upstash free tier guard: when the queue is empty, BullMQ waits `drainDelay`
-  // ms before polling again. Default is 5ms → ~200 req/s of pure idle traffic.
-  // 30 000ms (30s) keeps idle usage under ~3 req/min, well within the free plan.
-  drainDelay: 30_000,
-  // Only one concurrent job at a time — newsletters are SMTP-bound, not CPU-bound.
+  // Upstash free tier guard — tous les intervalles de polling à 60s.
+  //
+  // drainDelay    : attente quand la queue est vide avant de re-sonder Redis.
+  //                 60 000ms → ~1 req/min au repos.
+  // stalledInterval : fréquence de vérification des jobs bloqués.
+  //                 60 000ms → ~1 req/min.
+  // maxStalledCount : nb de fois qu'un job bloqué est réessayé avant FAILED.
+  //
+  // Total estimé avec ces valeurs : ~2 880 req/jour → bien sous la limite
+  // gratuite Upstash de 10 000 req/jour.
+  drainDelay: 60_000,
+  stalledInterval: 60_000,
+  maxStalledCount: 1,
   concurrency: 1,
 })
 export class AnnouncementProcessor extends WorkerHost implements OnModuleInit {
