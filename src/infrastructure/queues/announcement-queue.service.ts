@@ -109,7 +109,7 @@ export class NoopAnnouncementQueueService implements IAnnouncementQueueService {
     );
     return {
       jobId: undefined,
-      status: 'QUEUED_NOOP',
+      status: 'DRAFT',
       message:
         "File d'attente désactivée (QUEUE_DRIVER≠redis). " +
         "L'annonce a été créée mais aucun email ne sera envoyé.",
@@ -122,7 +122,7 @@ export class NoopAnnouncementQueueService implements IAnnouncementQueueService {
     );
     return {
       jobId: undefined,
-      status: 'SCHEDULED_NOOP',
+      status: 'SCHEDULED',
       message:
         "File d'attente désactivée (QUEUE_DRIVER≠redis). " +
         "L'annonce a été sauvegardée mais ne sera pas envoyée automatiquement.",
