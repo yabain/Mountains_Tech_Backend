@@ -49,7 +49,47 @@ interface MulterFile {
   encoding: string;
   mimetype: string;
   size: number;
-  buffer: Buffer;
+  buffer: unknown;
+}
+
+function toBuffer(value: unknown): Buffer | null {
+  if (Buffer.isBuffer(value)) return value;
+  if (value instanceof Uint8Array) return Buffer.from(value);
+  if (typeof value !== 'object' || value === null) return null;
+
+  // Cas 1 : objet sérialisé via Buffer.toJSON() → { type: 'Buffer', data: [72, 101, ...] }
+  const serialized = value as { type?: unknown; data?: unknown };
+  if (serialized.type === 'Buffer' && Array.isArray(serialized.data)) {
+    const bytes = serialized.data.filter(
+      (byte: unknown): byte is number =>
+        typeof byte === 'number' &&
+        Number.isInteger(byte) &&
+        byte >= 0 &&
+        byte <= 255,
+    );
+    if (bytes.length !== serialized.data.length) return null;
+    return Buffer.from(bytes);
+  }
+
+  // Cas 2 : objet indexé numériquement { '0': 72, '1': 101, ... }
+  // Produit quand class-transformer sérialise un Buffer via le ValidationPipe global
+  const indexed = value as Record<string, unknown>;
+  const keys = Object.keys(indexed);
+  if (keys.length === 0) return null;
+
+  // Vérifier que toutes les clés sont des entiers consécutifs à partir de 0
+  const isIndexedBuffer = keys.every((k, i) => k === String(i));
+  if (!isIndexedBuffer) return null;
+
+  const bytes = keys.map((k) => indexed[k]).filter(
+    (byte: unknown): byte is number =>
+      typeof byte === 'number' &&
+      Number.isInteger(byte) &&
+      byte >= 0 &&
+      byte <= 255,
+  );
+  if (bytes.length !== keys.length) return null;
+  return Buffer.from(bytes);
 }
 
 @ApiTags('Admin - Médias')
@@ -111,14 +151,18 @@ export class MediaController {
     @Body() dto: UpdateMediaAltDto,
     @CurrentUser() user: JwtPayload,
   ) {
-    if (!file || !Buffer.isBuffer(file.buffer)) {
+    const buffer = file?.fieldname === 'file'
+      ? toBuffer(file.buffer)
+      : null;
+
+    if (!file || !buffer || buffer.length === 0) {
       throw new BadRequestException(
-        "Aucun fichier reçu ou fichier invalide. Assurez-vous d'envoyer un fichier dans le champ 'file' en multipart/form-data.",
+        "Fichier absent ou binaire invalide. Envoyez un fichier dans le champ multipart 'file'.",
       );
     }
 
     const data = await this.mediaService.create({
-      buffer: file.buffer,
+      buffer,
       originalName: file.originalname,
       mimeType: file.mimetype,
       size: file.size,
