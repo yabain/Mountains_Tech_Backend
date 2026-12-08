@@ -9,12 +9,12 @@ export class CreatePartnerDto {
 
   @ApiPropertyOptional({ example: 'https://cdn.example/logo.png' })
   @IsOptional()
-  @IsUrl()
+  @IsUrl({ require_tld: false, protocols: ['http', 'https'], require_protocol: true })
   logoUrl?: string;
 
   @ApiPropertyOptional({ example: 'https://orange.cm' })
   @IsOptional()
-  @IsUrl()
+  @IsUrl({ require_tld: false, protocols: ['http', 'https'], require_protocol: true })
   website?: string;
 
   @ApiPropertyOptional({ example: 'Partenaire télécom principal' })

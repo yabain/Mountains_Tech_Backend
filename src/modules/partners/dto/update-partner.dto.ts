@@ -3,8 +3,8 @@ import { ApiPropertyOptional } from '@nestjs/swagger';
 
 export class UpdatePartnerDto {
   @ApiPropertyOptional() @IsOptional() @IsString() name?: string;
-  @ApiPropertyOptional() @IsOptional() @IsUrl() logoUrl?: string;
-  @ApiPropertyOptional() @IsOptional() @IsUrl() website?: string;
+  @ApiPropertyOptional() @IsOptional() @IsUrl({ require_tld: false, protocols: ['http', 'https'], require_protocol: true }) logoUrl?: string;
+  @ApiPropertyOptional() @IsOptional() @IsUrl({ require_tld: false, protocols: ['http', 'https'], require_protocol: true }) website?: string;
   @ApiPropertyOptional() @IsOptional() @IsString() description?: string;
   @ApiPropertyOptional({ enum: ['INSTITUTIONAL', 'TECHNICAL', 'FINANCIAL', 'MEDIA'] })
   @IsOptional() @IsIn(['INSTITUTIONAL', 'TECHNICAL', 'FINANCIAL', 'MEDIA']) type?: string;

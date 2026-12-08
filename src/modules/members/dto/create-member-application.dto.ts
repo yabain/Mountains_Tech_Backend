@@ -29,7 +29,7 @@ export class CreateMemberApplicationDto {
 
   @ApiPropertyOptional({ example: 'https://example.cm' })
   @IsOptional()
-  @IsUrl()
+  @IsUrl({ require_tld: false, protocols: ['http', 'https'], require_protocol: true })
   website?: string;
 
   @ApiProperty({ example: 'contact@example.cm' })
@@ -57,7 +57,7 @@ export class CreateMemberApplicationDto {
 
   @ApiPropertyOptional({ example: 'https://cdn.example/logo.png' })
   @IsOptional()
-  @IsUrl()
+  @IsUrl({ require_tld: false, protocols: ['http', 'https'], require_protocol: true })
   logoUrl?: string;
 
   @ApiPropertyOptional({ example: ['Fintech', 'EdTech'], type: [String] })
